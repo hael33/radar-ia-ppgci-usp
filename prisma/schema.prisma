@@ -1,0 +1,65 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String         @id @default(cuid())
+  name         String
+  email        String         @unique
+  passwordHash String
+  role         String         @default("STUDENT") // STUDENT, PROFESSOR, ADMIN
+  createdAt    DateTime       @default(now())
+
+  toolsCreated  AITool[]
+  ratings       PhaseRating[]
+  academicWorks AcademicWork[]
+}
+
+model AITool {
+  id              String         @id @default(cuid())
+  name            String
+  url             String
+  summary         String
+  description     String         @db.Text
+  usabilityNotes  String?        @db.Text
+  pricingType     String         @default("Freemium") // Gratuito, Freemium, Pago
+  priceDetails    String?
+  phases          String[]       // List of phase names from the 11 scientific research phases
+  createdByUserId String?
+  createdByUser   User?          @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  ratings       PhaseRating[]
+  academicWorks AcademicWork[]
+}
+
+model PhaseRating {
+  id          String   @id @default(cuid())
+  toolId      String
+  tool        AITool   @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  phaseName   String   // One of the 11 research phases
+  ratingStars Int      // 1 to 5 stars
+  comment     String?  @db.Text
+  createdAt   DateTime @default(now())
+}
+
+model AcademicWork {
+  id                 String   @id @default(cuid())
+  toolId             String
+  tool               AITool   @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  userId             String?
+  user               User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  title              String
+  publicationUrlOrDoi String?
+  description        String?  @db.Text
+  createdAt          DateTime @default(now())
+}

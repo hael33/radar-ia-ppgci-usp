@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --usp-blue: #002D62;
+  --usp-gold: #F2A900;
+  --bg-gray: #F8F9FA;
+  --text-charcoal: #212529;
+}
+
+body {
+  background-color: var(--bg-gray);
+  color: var(--text-charcoal);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-serif {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+/* Glassmorphism & Custom Accents */
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 45, 98, 0.1);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #001A3B 0%, #002D62 50%, #004085 100%);
+}
+
+.gold-accent-line {
+  height: 4px;
+  background: linear-gradient(90deg, #F2A900 0%, #FFD700 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #002D62;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #001A3B;
+}
