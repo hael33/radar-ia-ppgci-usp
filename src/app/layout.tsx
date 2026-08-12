@@ -3,6 +3,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Providers from '@/components/Providers';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: 'Radar da IA | PPGCI-USP',
@@ -32,6 +33,7 @@ export default function RootLayout({
           <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8">{children}</main>
           <Footer />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
